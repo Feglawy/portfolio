@@ -1,0 +1,51 @@
+---
+import Blob from '../components/Blob';
+import '../styles/global.css';
+
+// Edit everything here.
+const me = {
+  name: 'Abdallah Mohamed',
+  bio: 'Backend software engineer.',
+  email: 'abdallah_mohamed04@hotmail.com',
+  image: '/me.png',
+  links: {
+    github: 'https://github.com/feglawy',
+    linkedin: 'https://www.linkedin.com/in/abdullah-m-zakaria',
+    cv: '/cv.pdf', 
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{me.name}</title>
+    <meta name="description" content={me.bio} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Profiles">
+        <a href={me.links.github}>GitHub</a>
+        <a href={me.links.linkedin}>LinkedIn</a>
+        <a href={me.links.cv}>CV</a>
+      </nav>
+
+      <section class="intro">
+        <h1>{me.name}</h1>
+        <p>{me.bio}</p>
+      </section>
+
+      <div class="portrait">
+        <!-- <Blob client:load src={me.image} alt={`Portrait of ${me.name}`} /> -->
+      </div>
+
+      <footer>
+        <span>Contact me</span>
+        <a href={`mailto:${me.email}`}>{me.email}</a>
+      </footer>
+    </main>
+  </body>
+</html>
