@@ -2,9 +2,22 @@
 import '../styles/global.css';
 import { me } from '../data/site';
 
-interface Props { title?: string; description?: string; current?: string }
-const { title, description = me.intro, current = '' } = Astro.props;
+interface Props { title?: string; description?: string; current?: string; image?: string; noindex?: boolean }
+const { title, description = me.intro, current = '', image = '/og.png', noindex = false } = Astro.props;
+
 const pageTitle = title ? `${title} | ${me.name}` : me.name;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: me.name,
+  jobTitle: 'Backend Engineer',
+  url: new URL('/', Astro.site).href,
+  sameAs: [me.github, me.linkedin],
+};
 
 const nav = [
   ['Home', '/', 'home'],
@@ -24,6 +37,16 @@ const nav = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={me.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
   </head>
   <body>
     <header class="navbar">

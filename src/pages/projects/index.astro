@@ -9,7 +9,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   <section class="section">
     <div class="wrap">
       <p class="label">Projects</p>
-      <h2>Case studies</h2>
+      <h1>Case studies</h1>
       <p class="lead intro-text">Each project has a short case study: the problem, my role, how it works and what I learned.</p>
       <div class="cards3">
         {projects.map((p) => <ProjectCard slug={p.id} {...p.data} />)}
