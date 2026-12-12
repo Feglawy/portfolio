@@ -1,51 +1,80 @@
 ---
-import Blob from '../components/Blob';
-import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactForm from '../components/ContactForm';
+import { me, skills } from '../data/site';
 
-// Edit everything here.
-const me = {
-  name: 'Abdallah Mohamed',
-  bio: 'Backend software engineer.',
-  email: 'abdallah_mohamed04@hotmail.com',
-  image: '/me.png',
-  links: {
-    github: 'https://github.com/feglawy',
-    linkedin: 'https://www.linkedin.com/in/abdullah-m-zakaria',
-    cv: '/cv.pdf', 
-  },
-};
+const featured = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
 ---
-
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{me.name}</title>
-    <meta name="description" content={me.bio} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  </head>
-  <body>
-    <main>
-      <nav aria-label="Profiles">
-        <a href={me.links.github}>GitHub</a>
-        <a href={me.links.linkedin}>LinkedIn</a>
-        <a href={me.links.cv}>CV</a>
-      </nav>
-
-      <section class="intro">
-        <h1>{me.name}</h1>
-        <p>{me.bio}</p>
-      </section>
-
-      <div class="portrait">
-        <!-- <Blob client:load src={me.image} alt={`Portrait of ${me.name}`} /> -->
+<Base current="home">
+  <section id="home" class="hero shade">
+    <div class="wrap split">
+      <div>
+        <p class="label">Hey, I am {me.name}</p>
+        <h1>{me.role}</h1>
+        <p class="lead">{me.intro}</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Get In Touch</a>
+          <a class="btn btn-outline" href={me.cv}>View CV</a>
+        </div>
       </div>
+      <img class="hero-img" src={me.image} alt={`Illustration for ${me.name}`} width="640" height="512" />
+    </div>
+  </section>
 
-      <footer>
-        <span>Contact me</span>
-        <a href={`mailto:${me.email}`}>{me.email}</a>
-      </footer>
-    </main>
-  </body>
-</html>
+  <section id="skills" class="section">
+    <div class="wrap">
+      <p class="label">My Skills</p>
+      <h2>My Expertise</h2>
+      <div class="cards4">
+        {skills.map((s, i) => (
+          <article class={`skill shade`}>
+            <div class="icon">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon} />
+            </div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section about">
+    <div class="wrap split">
+      <img class="about-img" src={me.image} alt={`Photo of ${me.name}`} width="480" height="600" loading="lazy" />
+      <div>
+        <p class="label">About</p>
+        <h2>About Me</h2>
+        <p class="lead">{me.about}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" class="section">
+    <div class="wrap">
+      <div class="center">
+        <p class="label">Recent Projects</p>
+        <h2>My Portfolio</h2>
+        <a class="btn btn-pink" href="/projects">See all projects</a>
+      </div>
+      <div class="cards3">
+        {featured.map((p) => <ProjectCard slug={p.id} {...p.data} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="wrap narrow">
+      <div class="center">
+        <p class="label">Get In Touch</p>
+        <h2>Contact me</h2>
+        <p class="lead">Tell me about the role or project and I will reply by email.</p>
+      </div>
+      <ContactForm client:visible />
+    </div>
+  </section>
+</Base>

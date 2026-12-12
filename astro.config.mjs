@@ -1,7 +1,9 @@
-import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
+import { defineConfig } from "astro/config";
+import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
 
 // Static output: works on Cloudflare Pages with no adapter.
 export default defineConfig({
-  integrations: [react()],
+  site: "https://portfolio.abdallah-mohamed.me",
+  integrations: [react(), sitemap()],
 });

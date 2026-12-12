@@ -1,0 +1,13 @@
+---
+interface Props { slug: string; title: string; summary: string; tags?: string[] }
+const { slug, title, summary, tags = [] } = Astro.props;
+---
+<article class="project">
+  <div class="thumb" aria-hidden="true"></div>
+  <div class="pbody">
+    <h3>{title}</h3>
+    <p>{summary}</p>
+    {tags.length > 0 && <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>}
+    <a class="more" href={`/projects/${slug}`}>Read case study</a>
+  </div>
+</article>

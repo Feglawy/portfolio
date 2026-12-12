@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Projects" description="Case studies of the projects I have built." current="projects">
+  <section class="section">
+    <div class="wrap">
+      <p class="label">Projects</p>
+      <h2>Case studies</h2>
+      <p class="lead intro-text">Each project has a short case study: the problem, my role, how it works and what I learned.</p>
+      <div class="cards3">
+        {projects.map((p) => <ProjectCard slug={p.id} {...p.data} />)}
+      </div>
+    </div>
+  </section>
+</Base>

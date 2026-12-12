@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content, headings } = await render(project);
+const toc = headings.filter((h) => h.depth === 2);
+const { title, summary, tags, repo } = project.data;
+---
+<Base title={title} description={summary} current="projects">
+  <article class="section">
+    <div class="wrap narrow">
+      <a class="more back" href="/projects">All projects</a>
+      <h1>{title}</h1>
+      <p class="lead intro-text">{summary}</p>
+      {tags.length > 0 && <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>}
+      {repo && <p><a class="btn btn-outline repo" href={repo}>View source</a></p>}
+
+      {toc.length > 0 && (
+        <nav class="toc" aria-label="On this page">
+          <p class="label">On this page</p>
+          <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </nav>
+      )}
+
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+</Base>
