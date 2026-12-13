@@ -1,35 +1,51 @@
 export const me = {
   name: "Abdallah Mohamed",
-  role: "I build backend systems that scale",
+  role: "Software Engineer · Backend, Cloud & DevOps",
   intro:
-    "Backend engineer working on APIs, cloud infrastructure and multi-tenant B2B products.",
+    "I build dependable backend systems, design APIs and data models, and turn applications into services that are ready to run in production.",
   about:
-    "I studied Computer Science and Artificial Intelligence at Cairo University, led a backend team at EgronX, and have built multi-tenant SaaS systems on AWS as a freelancer. I care about clean data models, boring reliable deployments, and code the next person can read. I am looking for a remote backend role.",
-  image: "/me.png", // replace with your own image in /public
+    "I'm a Computer Science and Artificial Intelligence graduate from Cairo University, focused on backend engineering and the infrastructure behind reliable products. I've led backend and DevOps work on a six-person graduation project, built APIs and integrations, and worked on SaaS product development. I enjoy breaking complex systems into clear services, making deployments repeatable, and measuring performance instead of guessing.",
+  email: "abdallah_mohamed04@hotmail.com",
   github: "https://github.com/feglawy",
   linkedin: "https://www.linkedin.com/in/abdullah-m-zakaria/",
-  cv: "/cv.pdf", // put cv.pdf in /public
+  cv: "/cv.pdf",
 };
 
-export const skills = [
+export const services = [
   {
-    title: "Backend & APIs",
-    text: "REST services, data models and background jobs that stay fast and easy to maintain.",
-    icon: '<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>',
+    number: "01",
+    title: "Backend Engineering",
+    text: "API design, authentication, database modeling, integrations, and background processing for maintainable applications.",
+    tags: ["TypeScript", "Node.js", "PostgreSQL", "Redis"],
   },
   {
-    title: "Cloud on AWS",
-    text: "Deploying and running systems on AWS with sensible networking, permissions and cost.",
-    icon: '<path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19z"/>',
+    number: "02",
+    title: "Cloud & Infrastructure",
+    text: "Deploying and operating applications with practical infrastructure choices, object storage, networking, and cost awareness.",
+    tags: ["AWS", "Cloudflare", "Linux", "Networking"],
   },
   {
-    title: "Multi-tenant SaaS",
-    text: "Structuring B2B products so many customers share one platform without sharing data.",
-    icon: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+    number: "03",
+    title: "DevOps & Delivery",
+    text: "Containerized environments, CI/CD pipelines, service integration, and performance testing that make releases repeatable.",
+    tags: ["Docker", "GitHub Actions", "CI/CD", "k6"],
+  },
+];
+
+export const highlights = [
+  {
+    period: "Graduation project · FitBite",
+    title: "Backend & DevOps team lead",
+    text: "Led backend and DevOps work across a six-person team. Owned database design, authentication, testing, deployment setup, and RabbitMQ integration with the AI service.",
   },
   {
-    title: "Docker & DevOps",
-    text: "Packaging multi-service apps with Docker Compose and shipping them with repeatable deploys.",
-    icon: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+    period: "Performance testing · FitBite",
+    title: "Measured backend performance under load",
+    text: "Recorded a k6 benchmark of 1.36s p95 latency at 1,000 virtual users with a 0% failure rate in the tested run.",
+  },
+  {
+    period: "Product development · Roya Plus",
+    title: "Backend and full-stack product delivery",
+    text: "Worked on authentication and security, admin dashboard management and statistics, and backend-mediated file uploads to Cloudflare R2.",
   },
 ];

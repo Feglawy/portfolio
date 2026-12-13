@@ -1,29 +1,26 @@
 ---
 import '../styles/global.css';
 import { me } from '../data/site';
+import ContactForm from '../components/ContactForm';
 
 interface Props { title?: string; description?: string; current?: string; image?: string; noindex?: boolean }
 const { title, description = me.intro, current = '', image = '/og.png', noindex = false } = Astro.props;
-
 const pageTitle = title ? `${title} | ${me.name}` : me.name;
-
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
-
 const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: me.name,
-  jobTitle: 'Backend Engineer',
+  jobTitle: 'Software Engineer',
   url: new URL('/', Astro.site).href,
   sameAs: [me.github, me.linkedin],
 };
-
 const nav = [
-  ['Home', '/', 'home'],
-  ['Skills', '/#skills', 'skills'],
-  ['Projects', '/projects', 'projects'],
   ['About', '/#about', 'about'],
+  ['Services', '/#services', 'services'],
+  ['Projects', '/projects', 'projects'],
+  ['Highlights', '/#highlights', 'highlights'],
 ];
 ---
 <!doctype html>
@@ -31,12 +28,13 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F2F3F2" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="google-site-verification" content="RSGaipXFriavuhWsKKCcjpoAOTvliUPNkmn9fWonEyg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -48,38 +46,100 @@ const nav = [
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+    <script is:inline>
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark', (savedTheme || preferredTheme) === 'dark');
+    </script>
   </head>
   <body>
     <header class="navbar">
       <div class="wrap bar">
-        <a class="logo" href="/">{me.name}</a>
+        <a class="logo" href="/" aria-label={`${me.name} home`}><span>{me.name}<span class="logo-dot">.</span></span></a>
         <nav aria-label="Main">
           {nav.map(([label, href, key]) => <a href={href} class={key === current ? 'active' : ''}>{label}</a>)}
         </nav>
-        <a class="btn btn-outline" href="/#contact">Contact Me</a>
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle color theme">
+            <svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            <svg class="theme-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+          </button>
+          <button class="btn btn-small" type="button" data-open-contact>Let's talk <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
     </header>
 
     <main><slot /></main>
 
-    <footer class="shade">
-      <div class="wrap">
-        <div class="bar">
-          <a class="logo" href="/">{me.name}</a>
-          <nav aria-label="Footer">
-            {nav.map(([label, href]) => <a href={href}>{label}</a>)}
-          </nav>
+    <dialog class="contact-dialog" aria-labelledby="contact-dialog-title">
+      <button class="dialog-close" type="button" aria-label="Close contact form" data-close-contact>×</button>
+      <div class="contact-form-wrap">
+        <div class="contact-dialog-copy">
+          <p class="eyebrow eyebrow-orange">SEND A MESSAGE</p>
+          <h2 id="contact-dialog-title">Tell me what <span>you're building.</span></h2>
+          <p class="section-aside">Share a little context and I'll get back to you by email.</p>
+        </div>
+        <ContactForm client:load />
+      </div>
+    </dialog>
+    <footer>
+      <div class="wrap footer-inner">
+        <div class="footer-top">
+          <a class="logo" href="/"><span>{me.name}<span class="logo-dot">.</span></span></a>
+          <p>Building reliable things for the web.</p>
           <div class="social">
-            <a href={me.github} aria-label="GitHub">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
-            </a>
-            <a href={me.linkedin} aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-            </a>
+            <a href={me.github} aria-label="GitHub" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href={me.linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href={`mailto:${me.email}`}>Email ↗</a>
           </div>
         </div>
-        <div class="credits"><span>© {new Date().getFullYear()} {me.name}</span><a href={me.cv}>CV</a></div>
+        <div class="credits"><span>© {new Date().getFullYear()} {me.name}</span><a href={me.cv} download>Download CV ↓</a></div>
       </div>
     </footer>
+    <script is:inline>
+      const root = document.documentElement;
+      const themeButton = document.querySelector('.theme-toggle');
+      const syncThemeButton = () => {
+        const isDark = root.classList.contains('dark');
+        themeButton?.setAttribute('aria-pressed', String(isDark));
+        themeButton?.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      };
+      syncThemeButton();
+
+      themeButton?.addEventListener('click', () => {
+        const nextIsDark = !root.classList.contains('dark');
+        const bounds = themeButton.getBoundingClientRect();
+        root.style.setProperty('--x', `${bounds.left + bounds.width / 2}px`);
+        root.style.setProperty('--y', `${bounds.top + bounds.height / 2}px`);
+        const updateTheme = () => root.classList.toggle('dark', nextIsDark);
+
+        // Same-document View Transitions are supported by Chromium, WebKit, and Gecko engines; other engines get the instant class-toggle fallback.
+        if (!document.startViewTransition) {
+          updateTheme();
+          localStorage.setItem('portfolio-theme', nextIsDark ? 'dark' : 'light');
+          syncThemeButton();
+          return;
+        }
+
+        root.classList.add('theme-transitioning');
+        const transition = document.startViewTransition(() => {
+          updateTheme();
+          localStorage.setItem('portfolio-theme', nextIsDark ? 'dark' : 'light');
+          syncThemeButton();
+        });
+        transition.finished.finally(() => root.classList.remove('theme-transitioning'));
+      });
+
+      const contactDialog = document.querySelector('.contact-dialog');
+      document.querySelectorAll('[data-open-contact]').forEach((button) => {
+        button.addEventListener('click', () => {
+          if (contactDialog instanceof HTMLDialogElement && !contactDialog.open) contactDialog.showModal();
+        });
+      });
+      document.querySelector('[data-close-contact]')?.addEventListener('click', () => contactDialog?.close());
+      contactDialog?.addEventListener('click', (event) => {
+        if (event.target === contactDialog) contactDialog.close();
+      });
+    </script>
   </body>
 </html>

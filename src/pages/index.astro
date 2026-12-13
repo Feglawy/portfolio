@@ -2,79 +2,88 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import ContactForm from '../components/ContactForm';
-import { me, skills } from '../data/site';
+import { me, services, highlights } from '../data/site';
 
 const featured = (await getCollection('projects'))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3);
 ---
 <Base current="home">
-  <section id="home" class="hero shade">
-    <div class="wrap split">
-      <div>
-        <p class="label">Hey, I am {me.name}</p>
-        <h1>{me.role}</h1>
-        <p class="lead">{me.intro}</p>
-        <div class="actions">
-          <a class="btn" href="#contact">Get In Touch</a>
-          <a class="btn btn-outline" href={me.cv}>View CV</a>
-        </div>
+  <section id="home" class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot"></span> SOFTWARE ENGINEER · EGYPT</p>
+      <h1>Building backend systems <span>that work beyond the happy path.</span></h1>
+      <p class="hero-lead">{me.intro}</p>
+      <div class="actions">
+        <button class="btn" type="button" data-open-contact>Get in touch <span aria-hidden="true">↗</span></button>
+        <a class="text-link" href={me.cv} download>Download CV <span aria-hidden="true">↓</span></a>
       </div>
-      <img class="hero-img" src={me.image} alt={`Illustration for ${me.name}`} width="640" height="512" />
+      <div class="hero-links"><a href={me.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={me.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={`mailto:${me.email}`}>Email ↗</a></div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="portrait-frame hero-graphic" role="img" aria-label="Abstract illustration representing backend engineering"><div class="graphic-grid"></div><div class="graphic-core"><span>API</span><strong>{ }</strong><small>BUILD · SHIP · SCALE</small></div><span class="graphic-chip chip-one">01 / DATA</span><span class="graphic-chip chip-two">02 / SERVICES</span><span class="graphic-chip chip-three">03 / CLOUD</span></div>
+      <div class="floating-note"><span class="note-mark">{ }</span><span><strong>Backend first</strong><small>Cloud · APIs · DevOps</small></span></div>
+      <span class="hero-index">01 / 04</span>
     </div>
   </section>
 
-  <section id="skills" class="section">
-    <div class="wrap">
-      <p class="label">My Skills</p>
-      <h2>My Expertise</h2>
-      <div class="cards4">
-        {skills.map((s, i) => (
-          <article class={`skill shade`}>
-            <div class="icon">
-              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon} />
-            </div>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </article>
-        ))}
-      </div>
+  <section id="about" class="about-section wrap section-anchor">
+    <div class="about-visual"><div class="about-monogram">AM<span>.</span></div><p>Curious by default.<br/>Practical by design.</p></div>
+    <div class="about-copy">
+      <p class="eyebrow eyebrow-orange">A LITTLE ABOUT ME</p>
+      <h2>Engineering with <span>clarity and purpose.</span></h2>
+      <p>{me.about}</p>
+      <a class="light-link" href={me.linkedin} target="_blank" rel="noreferrer">More about my work <span>↗</span></a>
     </div>
   </section>
 
-  <section id="about" class="section about">
-    <div class="wrap split">
-      <img class="about-img" src={me.image} alt={`Photo of ${me.name}`} width="480" height="600" loading="lazy" />
-      <div>
-        <p class="label">About</p>
-        <h2>About Me</h2>
-        <p class="lead">{me.about}</p>
-      </div>
+  <section id="services" class="services-section wrap section-anchor">
+    <div class="section-heading">
+      <div><p class="eyebrow eyebrow-orange">WHAT I DO</p><h2>Areas I work <span>across.</span></h2></div>
+      <p class="section-aside">From application logic to the infrastructure that keeps it running.</p>
+    </div>
+    <div class="service-grid">
+      {services.map((service) => (
+        <article class="service-card">
+          <div class="service-top"><span>{service.number}</span><span class="service-arrow">↗</span></div>
+          <h3>{service.title}</h3>
+          <p>{service.text}</p>
+          <ul class="tags">{service.tags.map((tag) => <li>{tag}</li>)}</ul>
+        </article>
+      ))}
     </div>
   </section>
 
-  <section id="portfolio" class="section">
-    <div class="wrap">
-      <div class="center">
-        <p class="label">Recent Projects</p>
-        <h2>My Portfolio</h2>
-        <a class="btn btn-pink" href="/projects">See all projects</a>
-      </div>
-      <div class="cards3">
-        {featured.map((p) => <ProjectCard slug={p.id} {...p.data} />)}
-      </div>
+  <section id="projects" class="projects-section wrap section-anchor">
+    <div class="section-heading">
+      <div><p class="eyebrow eyebrow-orange">SELECTED WORK</p><h2>Projects I've <span>built.</span></h2></div>
+      <a class="light-link" href="/projects">Explore all projects <span>↗</span></a>
+    </div>
+    <div class="project-grid">
+      {featured.map((p) => <ProjectCard slug={p.id} {...p.data} />)}
     </div>
   </section>
 
-  <section id="contact" class="section">
-    <div class="wrap narrow">
-      <div class="center">
-        <p class="label">Get In Touch</p>
-        <h2>Contact me</h2>
-        <p class="lead">Tell me about the role or project and I will reply by email.</p>
-      </div>
-      <ContactForm client:visible />
+  <section id="highlights" class="highlights-section wrap section-anchor">
+    <div class="section-heading">
+      <div><p class="eyebrow eyebrow-orange">EXPERIENCE IN PRACTICE</p><h2>Engineering <span>highlights.</span></h2></div>
+      <p class="section-aside">A few examples of the problems I've worked on and the outcomes I've measured.</p>
+    </div>
+    <div class="timeline">
+      {highlights.map((item, index) => (
+        <article class="timeline-item">
+          <div class="timeline-count">0{index + 1}</div>
+          <div class="timeline-content"><p class="timeline-period">{item.period}</p><h3>{item.title}</h3><p>{item.text}</p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section wrap section-anchor">
+    <div class="contact-banner">
+      <div><p class="eyebrow eyebrow-orange">HAVE A PROJECT OR ROLE IN MIND?</p><h2>Interested in working <span>together?</span></h2><p>I'm open to backend engineering opportunities and interesting technical challenges.</p></div>
+      <button class="btn" type="button" data-open-contact>Let's talk <span aria-hidden="true">↗</span></button>
     </div>
   </section>
 </Base>

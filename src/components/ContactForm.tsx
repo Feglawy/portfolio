@@ -34,12 +34,31 @@ export default function ContactForm() {
         <label>Email<input type="email" name="email" autoComplete="email" required /></label>
       </div>
       <label>Choose a topic
-        <select name="topic" required defaultValue="">
-          <option value="" disabled>Select one...</option>
-          <option>Job opportunity</option>
-          <option>Freelance project</option>
-          <option>Just saying hi</option>
-        </select>
+        <div className="select-wrapper">
+          <select name="topic" required defaultValue="">
+            <option value="" disabled>
+              Select a topic
+            </option>
+            <option value="job">Job opportunity</option>
+            <option value="freelance">Freelance project</option>
+            <option value="hello">Just saying hi</option>
+          </select>
+
+          <svg
+            className="select-arrow"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="m7 10 5 5 5-5"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
       </label>
       <label>Message<textarea name="message" rows={6} placeholder="Type your message..." required /></label>
 

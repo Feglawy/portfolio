@@ -1,34 +1,34 @@
 ---
-title: FiteBite
-summary: A multi-service backend run with Docker Compose.
-tags: [Docker Compose, Backend]
+title: FitBite
+summary: A multi-service food and nutrition application with a containerized backend, asynchronous integrations, and CI/CD.
+tags: [Bun, Express, PostgreSQL, Prisma, RabbitMQ, Redis, Docker]
 order: 1
 ---
 
 ## Overview
 
-One or two sentences on what FiteBite is and who it is for. [Replace with your own words.]
-
-## The problem
-
-What needed solving, and what made it hard or worth building. [Replace.]
+FitBite is a graduation project built by a six-person team. It combines a Flutter mobile application, a React admin dashboard, and a backend made up of services and supporting infrastructure.
 
 ## My role
 
-What you owned: design, code, deployment, or all of it. [Replace.]
+I led the backend and DevOps work. My responsibilities included database design, authentication, testing, deployment and CI/CD setup, and the design and integration of RabbitMQ-based communication with the AI component developed by a teammate.
 
-## Approach
+## Technology
 
-How the system is split into services, what each one owns, and how they talk to each other. A diagram or a trimmed `docker-compose.yml` works well here. [Replace.]
+The backend uses Bun, Express.js with TypeScript, Prisma, and PostgreSQL. The supporting stack includes Redis, RabbitMQ, MinIO, Docker, and GitHub Actions. The application also integrates Firebase Cloud Messaging.
 
-## Challenges and decisions
+## Engineering work
 
-The two or three choices that mattered most (for example service boundaries, startup order, configuration or data storage), what the options were, and why you picked one. [Replace.]
+- Designed the database schema and implemented authentication.
+- Designed and integrated RabbitMQ messaging between the backend and the AI component.
+- Set up containerized services and deployment infrastructure.
+- Added automated CI/CD with GitHub Actions.
+- Worked on backend testing and load testing with k6.
 
-## Outcome
+## Performance testing
 
-What it does today and anything you can measure: users, speed, uptime, time saved. [Replace.]
+In the recorded k6 benchmark, the backend reached **1.36 seconds p95 latency at 1,000 virtual users**, with a **0% failure rate** in that test run. This is a result from the specific benchmark configuration, not a claim about all production traffic.
 
-## What I learned
+## What I focused on
 
-What you would do differently next time. [Replace.]
+The main engineering challenge was coordinating multiple services and integrations while keeping the development and deployment process repeatable. I focused on clear service boundaries, reliable messaging, and testing the backend under load.

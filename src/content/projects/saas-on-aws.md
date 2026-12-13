@@ -1,34 +1,24 @@
 ---
-title: Multi-tenant SaaS on AWS
-summary: Freelance B2B platform work on AWS.
-tags: [AWS, Multi-tenancy, SaaS]
-order: 3
+title: Multi-tenant SaaS Platform
+summary: Backend engineering for a B2B SaaS product, with a focus on authentication, tenant-aware application behavior, and cloud delivery.
+tags: [Backend, SaaS, AWS, TypeScript]
+order: 2
 ---
 
 ## Overview
 
-One or two sentences on the platform and who uses it. Leave out the client's name and anything under NDA. [Replace with your own words.]
-
-## The problem
-
-What the client needed and the constraints you had. [Replace.]
+I contributed to the backend development of a multi-tenant B2B SaaS product. The work involved building and maintaining application capabilities for multiple customer organizations on a shared platform.
 
 ## My role
 
-What you were responsible for as the backend engineer. [Replace.]
+My work focused on backend engineering and the application infrastructure needed to support the product. I contributed to API and data-layer implementation and worked with the deployment environment.
 
-## Approach
+## Engineering focus
 
-How tenants are identified and kept apart, and the main AWS pieces involved. [Replace.]
+- Backend application development and API implementation.
+- Tenant-aware product functionality for a B2B SaaS environment.
+- Cloud deployment and operational considerations.
 
-## Challenges and decisions
+## Notes
 
-For example tenant isolation, how a new tenant is onboarded, and cost control. Say what the options were and why you chose what you did. [Replace.]
-
-## Outcome
-
-What shipped and what improved, in numbers where you can share them. [Replace.]
-
-## What I learned
-
-What you would do differently on the next multi-tenant system. [Replace.]
+Client-specific implementation details are intentionally omitted. This case study is kept high-level to avoid disclosing private project information.
