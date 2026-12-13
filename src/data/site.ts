@@ -9,6 +9,7 @@ export const me = {
   github: "https://github.com/feglawy",
   linkedin: "https://www.linkedin.com/in/abdullah-m-zakaria/",
   cv: "/cv.pdf",
+  img: "/me.png",
 };
 
 export const services = [
