@@ -4,7 +4,7 @@ export const me = {
   intro:
     "I build dependable backend systems, design APIs and data models, and turn applications into services that are ready to run in production.",
   about:
-    "I'm a Computer Science and Artificial Intelligence graduate from Cairo University, focused on backend engineering and the infrastructure behind reliable products. I've led backend and DevOps work on graduation project, built APIs and integrations, and worked on SaaS product development. I enjoy breaking complex systems into clear services, making deployments repeatable, and measuring performance instead of guessing.",
+    "I'm a Computer Science and Artificial Intelligence graduate from Cairo University, focused on backend engineering and the infrastructure behind reliable products. I've led backend and DevOps work on my graduation project, built APIs and integrations, and worked on SaaS product development. I enjoy breaking complex systems into clear services, making deployments repeatable, and measuring performance instead of guessing.",
   email: "abdallah_mohamed04@hotmail.com",
   github: "https://github.com/feglawy",
   linkedin: "https://www.linkedin.com/in/abdullah-m-zakaria/",
@@ -47,6 +47,6 @@ export const highlights = [
   {
     period: "Product development · Roya Plus",
     title: "Backend and full-stack product delivery",
-    text: "Worked on authentication and security, admin dashboard management and statistics, deployment on a linux vps and Cloudflare integration.",
+    text: "Worked on authentication and security, admin dashboard management and statistics, deployment on a Linux VPS and Cloudflare integration.",
   },
 ];

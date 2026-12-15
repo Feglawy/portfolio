@@ -41,7 +41,7 @@ export default function ContactForm() {
             </option>
             <option value="job">Job opportunity</option>
             <option value="freelance">Freelance project</option>
-            <option value="hello">Just saying hi</option>
+            <option value="hello">General inquiry</option>
           </select>
 
           <svg

@@ -1,7 +1,7 @@
 ---
 title: Library Management System
 summary: A Django-based library management application with book management, borrowing workflows, and administrative functionality.
-tags: [Backend, Frontend, Python, Django, SQLite]
+tags: [Python, Django, SQLite, Docker]
 thumbnail: /projects/lms/lms.jpeg
 repo: https://github.com/Feglawy/Library-website
 order: 4

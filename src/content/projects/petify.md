@@ -1,7 +1,7 @@
 ---
 title: Petify
 summary: A veterinary management platform developed during a backend internship, with an emphasis on authentication and authorization.
-tags: [Backend, Testing, Java, Spring Boot, Spring Security, JWT, MySQL, Spring Data JPA, Hibernate, Docker]
+tags: [Java, Testing, Spring Boot, Spring Security, JWT, MySQL, Spring Data JPA, Hibernate, Docker]
 thumbnail: /projects/petify/petify.png
 repo: https://github.com/EgronX-Petify/Backend
 order: 3
