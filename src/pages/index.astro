@@ -1,7 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import TypingEffect from '../components/TypingEffect.tsx'
+import ProfileImage from '../assets/me.png'
 import { me, services, highlights } from '../data/site';
 
 const featured = (await getCollection('projects'))
@@ -11,7 +15,9 @@ const featured = (await getCollection('projects'))
 <Base current="home">
   <section id="home" class="hero wrap">
     <div class="hero-copy">
-      <h1>Hi, I'm Abdallah mohamed</h1>
+      <h1>Hello! I'm  {me.name}
+        <!-- <TypingEffect client:load text={me.name}/> -->
+      </h1>
       <h2><span>Backend software engineer</span></h2>
       <!-- <p class="eyebrow"><span class="status-dot"></span> SOFTWARE ENGINEER · EGYPT</p> -->
       <p class="hero-lead">{me.intro}</p>
@@ -22,7 +28,8 @@ const featured = (await getCollection('projects'))
       <div class="hero-links">
         <a href={me.github} target="_blank" rel="noreferrer">GitHub ↗</a>
         <a href={me.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a href={`mailto:${me.email}`}>Email ↗</a></div>
+        <a href={`mailto:${me.email}`}>Email ↗</a>
+      </div>
     </div>
     <div class="hero-visual">
       <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
@@ -35,7 +42,7 @@ const featured = (await getCollection('projects'))
   <section id="about" class="about-section wrap section-anchor">
     <div class="about-visual">
       <div class="about-monogram">
-        <img src={me.img}>
+        <Image src={ProfileImage} alt={me.name}>
       </div>
     </div>
     <div class="about-copy">
@@ -81,7 +88,7 @@ const featured = (await getCollection('projects'))
     <div class="timeline">
       {highlights.map((item, index) => (
         <article class="timeline-item">
-          <div class="timeline-count">0{index + 1}</div>
+          <div class="timeline-count">{index + 1}</div>
           <div class="timeline-content"><p class="timeline-period">{item.period}</p><h3>{item.title}</h3><p>{item.text}</p></div>
         </article>
       ))}

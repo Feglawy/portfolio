@@ -1,0 +1,27 @@
+.typing-wrapper {
+  display: inline-grid;
+  white-space: nowrap;
+}
+
+.typing,
+.typing-placeholder {
+  grid-area: 1 / 1;
+}
+
+.typing {
+  width: fit-content;
+  border-right: 3px solid currentColor;
+  padding-right: 4px;
+  animation: blink 0.7s step-end infinite;
+}
+
+.typing-placeholder {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}

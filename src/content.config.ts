@@ -8,6 +8,16 @@ const projects = defineCollection({
     summary: z.string(),
     tags: z.array(z.string()).default([]),
     repo: z.string().url().optional(),
+    thumbnail: z.string().optional(),
+    images: z
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.string(),
+          caption: z.string().optional(),
+        }),
+      )
+      .default([]),
     order: z.number().default(0),
   }),
 });

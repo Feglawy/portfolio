@@ -1,13 +1,31 @@
 ---
-interface Props { slug: string; title: string; summary: string; tags?: string[] }
-const { slug, title, summary, tags = [] } = Astro.props;
+interface Props {
+  slug: string;
+  title: string;
+  summary: string;
+  tags?: string[];
+  thumbnail?: string;
+}
+
+const { slug, title, summary, tags = [], thumbnail } = Astro.props;
 ---
 <article class="project">
-  <div class="thumb" aria-hidden="true"></div>
+  {thumbnail ? (
+    <img class="thumb" src={thumbnail} alt={`${title} preview`} loading="lazy" />
+  ) : (
+    <div class="thumb no-image" aria-hidden="true"></div>
+  )}
   <div class="pbody">
     <h3>{title}</h3>
     <p>{summary}</p>
-    {tags.length > 0 && <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>}
+    {tags.length > 0 && (
+      <ul class="tags">
+        {tags.slice(0, 6).map((t) => <li>{t}</li>)}
+        {tags.length > 6 && (
+          <li class="more-tags">+{tags.length - 6}</li>
+        )}
+      </ul>
+    )}
     <a class="more" href={`/projects/${slug}`}>Read case study</a>
   </div>
 </article>

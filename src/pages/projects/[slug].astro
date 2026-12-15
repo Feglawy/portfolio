@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content, headings } = await render(project);
 const toc = headings.filter((h) => h.depth === 2);
-const { title, summary, tags, repo } = project.data;
+const { title, summary, tags, repo, images } = project.data;
 ---
 <Base title={title} description={summary} current="projects">
   <article class="section">
@@ -19,7 +19,7 @@ const { title, summary, tags, repo } = project.data;
       <h1>{title}</h1>
       <p class="lead intro-text">{summary}</p>
       {tags.length > 0 && <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>}
-      {repo && <p><a class="btn btn-outline repo" href={repo}>View source</a></p>}
+      {repo && <p style="text-align: right;"><a class="btn btn-outline repo" href={repo} target="_blank">View source</a></p>}
 
       {toc.length > 0 && (
         <nav class="toc" aria-label="On this page">
@@ -27,7 +27,16 @@ const { title, summary, tags, repo } = project.data;
           <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
         </nav>
       )}
-
+      {images.length > 0 && (
+        <div class="project-gallery">
+          {images.map((image) => (
+            <figure>
+              <img src={image.src} alt={image.alt} loading="lazy" />
+              {image.caption && <figcaption>{image.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
       <div class="prose"><Content /></div>
     </div>
   </article>
