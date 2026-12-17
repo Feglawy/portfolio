@@ -1,0 +1,87 @@
+---
+import path from "node:path";
+import { readFile } from "node:fs/promises";
+import { imageSize } from "image-size";
+
+interface Props {
+  src: string;
+  name: string;
+}
+
+const { src, name } = Astro.props;
+
+const imagePath = path.join(
+  process.cwd(),
+  "public",
+  src.replace(/^\/+/, "")
+);
+
+const imageBuffer = await readFile(imagePath);
+const { width, height } = imageSize(imageBuffer);
+---
+
+<figure class="project-image">
+  <a
+    href={src}
+    data-pswp-width={width}
+    data-pswp-height={height}
+    target="_blank"
+    rel="noreferrer"
+    aria-label={`Zoom in: ${name}`}
+  >
+    <img src={src} alt={name} loading="lazy" />
+    <span class="zoom-hint">Click to zoom</span>
+  </a>
+  <figcaption>{name}</figcaption>
+</figure>
+
+
+<style>
+  .project-image {
+    margin: 2rem 0;
+  }
+
+  .project-image a {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: zoom-in;
+  }
+
+  .project-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 250ms ease;
+  }
+
+  .project-image a:hover img {
+    transform: scale(1.015);
+  }
+
+  .zoom-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 65%);
+    color: white;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .project-image a:hover .zoom-hint,
+  .project-image a:focus-visible .zoom-hint {
+    opacity: 1;
+  }
+
+  .project-image figcaption {
+    margin-top: 0.65rem;
+    color: var(--muted, #888);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+</style>

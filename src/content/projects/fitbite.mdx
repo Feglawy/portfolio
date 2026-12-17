@@ -1,0 +1,154 @@
+---
+title: FitBite
+summary: A food and nutrition platform built by a six-person team, featuring a containerized backend, asynchronous AI integration, automated CI/CD, and performance testing.
+tags: [Bun, Express.js, TypeScript, PostgreSQL, Prisma, Redis, RabbitMQ, Object Storage, Firebase Cloud Messaging, Docker, GitHub Actions, k6]
+thumbnail: /projects/fitbite/fitbite.jpeg
+repo: https://github.com/FCAI-Grad-Project
+order: 1
+---
+
+import ProjectImage from "../../components/ProjectImage.astro";
+
+## Overview
+
+FitBite was our six-person graduation project: a food and nutrition platform that brings together a mobile application, an admin dashboard, and AI-powered food recognition.
+
+The idea was to make it easier for users to interact with food and nutrition data while giving administrators the tools to manage the platform. Behind the scenes, we built a backend that handles authentication, user management, food data, notifications, and communication with the AI recognition service.
+
+I was responsible for leading the team technically, designing the backend architecture, and handling most of the backend and DevOps work.
+
+## The Challenge
+
+One of the biggest challenges was bringing several components together into one system without making the backend unnecessarily complicated.
+
+We had multiple clients, backend services, external integrations, and an AI component that could take longer to process requests. We needed an architecture that could handle all of these interactions while keeping the API responsive and the codebase maintainable.
+
+In particular, I wanted to avoid making users wait for AI processing or other time-consuming operations whenever they made a request. This influenced several of our architectural decisions, especially our use of asynchronous messaging.
+
+## My Role & Contributions
+
+I worked as the **Team Lead, Backend Engineer, and DevOps Engineer**. Beyond implementing features, I was involved in making the technical decisions that shaped how the different parts of the project worked together.
+
+Some of my main responsibilities included:
+
+- **Architecture & System Design:** Led the technical design of the project, working on context, domain, database, and workflow diagrams to give the team a clear picture of how everything should fit together.
+- **Database & Authentication:** Designed the PostgreSQL database schema, defined the data models using Prisma, and implemented the authentication system.
+- **Backend Development:** Built the backend using Bun, Express.js, and TypeScript, working on the core APIs and integrations.
+- **Asynchronous Communication:** Designed and integrated RabbitMQ messaging to separate background jobs and AI-related processing from the main request-response flow.
+- **Infrastructure & CI/CD:** Set up the Docker environment and backend infrastructure, then automated testing and deployment workflows using GitHub Actions.
+- **Testing & Performance:** Designed and reviewed more than 500 unit and integration test cases. I also used k6 to evaluate how the backend performed under concurrent traffic.
+
+## Technical Approach
+
+For the backend, we chose **Bun, Express.js, and TypeScript**, with **PostgreSQL and Prisma** handling relational data and database access.
+
+Each technology had a specific purpose in the system:
+
+- **Redis:** Used for caching and improving access to frequently needed data.
+- **MinIO:** Provided object storage for files and other uploaded assets.
+- **Firebase Cloud Messaging:** Handled push notifications to mobile users.
+- **RabbitMQ:** Connected asynchronous workflows and allowed the backend to communicate with the AI component without keeping API requests waiting for processing to finish.
+- **Docker:** Made the development and deployment environments more consistent.
+- **GitHub Actions:** Automated parts of our testing and deployment pipeline.
+
+Rather than putting everything into one synchronous request flow, we used messaging to handle operations that didn't need to finish before responding to the user.
+
+## Architecture & Design
+
+Before and during implementation, I worked on several diagrams to help us understand the system, agree on the data model, and keep the team aligned as the project grew.
+
+### System Context Diagram
+
+<ProjectImage
+  src="/projects/fitbite/context-diagram.png"
+  name="FitBite System Context Diagram"
+/>
+
+A high-level look at FitBite and how users, administrators, external services, and the AI component interact with the platform.
+
+### System Architecture Diagram
+
+<ProjectImage
+  src="/projects/fitbite/Architecture_diagram.png"
+  name="FitBite System Architecture"
+/>
+
+This diagram shows how the different pieces work together, from the mobile app and admin dashboard to the backend API, database, caching, object storage, message broker, and AI integration.
+
+### Domain Class Diagram
+
+<ProjectImage
+  src="/projects/fitbite/domain-class-diagram.png"
+  name="FitBite Domain Class Diagram"
+/>
+
+The domain model we used to define the main entities, their responsibilities, and their relationships. It helped us agree on shared business logic before implementation became more complex.
+
+### Entity-Relationship Diagram (ERD)
+
+<ProjectImage
+  src="/projects/fitbite/ERD.png"
+  name="FitBite Entity-Relationship Diagram"
+/>
+
+The database structure behind the platform, including tables, relationships, keys, and cardinalities. This served as the foundation for our Prisma models and database migrations.
+
+### Use Case Diagram
+
+<ProjectImage
+  src="/projects/fitbite/use case diagram.png"
+  name="FitBite Use Case Diagram"
+/>
+
+An overview of what users, administrators, and system components can do within FitBite. We used it to clarify the functional requirements and the different user journeys.
+
+### Project Gantt Chart
+
+<ProjectImage
+  src="/projects/fitbite/Gnatt-diagram.png"
+  name="FitBite Project Gantt Chart"
+/>
+
+A breakdown of the project timeline, showing the main phases, milestones, and parallel tasks throughout our graduation project.
+
+## Challenges & Engineering Decisions
+
+A couple of decisions were particularly important during development.
+
+### Running AI Recognition on a Budget
+
+One challenge was demonstrating the AI food recognition feature without paying for an expensive GPU-enabled VPS.
+
+Instead of hosting the inference model on a dedicated GPU server, we ran it locally and exposed it to our backend through an **SSH tunnel**. This allowed our backend, hosted on a VPS, to communicate with the model without the additional hosting cost.
+
+It wasn't the most conventional production setup, but it was a practical solution for our graduation project and budget constraints.
+
+### Keeping AI Processing Out of the Main Request Flow
+
+AI inference can take considerably longer than ordinary API operations. I didn't want that delay to affect the responsiveness of the main backend.
+
+We used **RabbitMQ** to handle asynchronous communication, allowing us to separate longer-running operations from the regular API request-response cycle.
+
+This made the integration cleaner and reduced the coupling between the backend and the AI component.
+
+## Results
+
+By the end of the project, we had a working platform with its backend infrastructure, integrations, and automated workflows in place.
+
+Some of the results I'm particularly proud of:
+
+- Led the technical direction and architecture of a six-person development team.
+- Built and containerized the backend infrastructure.
+- Set up automated CI/CD workflows using GitHub Actions.
+- Designed and reviewed a test suite containing **500+ unit and integration tests**.
+- Load-tested the backend using k6, achieving **1.36s p95 latency at 6,000 virtual users with a 0% failure rate**.
+
+## What I Took Away From This Project
+
+FitBite was one of the most valuable learning experiences I've had as an engineer.
+
+It pushed me beyond writing backend endpoints and made me think about the bigger picture: how services communicate, how data should be structured, how deployments should work, and what happens when multiple components need to operate together under load.
+
+It also taught me that engineering isn't always about choosing the most sophisticated solution. Sometimes the best decision is finding a practical way to solve a real problem within the time, budget, and infrastructure you actually have.
+
+Most importantly, leading the team while also contributing to the implementation gave me a better understanding of both sides of software development: making technical decisions and taking responsibility for turning them into a working system.

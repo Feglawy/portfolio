@@ -1,6 +1,5 @@
 ---
-import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content'; import Base from '../../layouts/Base.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -27,17 +26,32 @@ const { title, summary, tags, repo, images } = project.data;
           <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
         </nav>
       )}
-      {images.length > 0 && (
-        <div class="project-gallery">
-          {images.map((image) => (
-            <figure>
-              <img src={image.src} alt={image.alt} loading="lazy" />
-              {image.caption && <figcaption>{image.caption}</figcaption>}
-            </figure>
-          ))}
-        </div>
-      )}
-      <div class="prose"><Content /></div>
+      <div class="prose" id="project-content">
+        <Content />
+      </div>
     </div>
   </article>
 </Base>
+
+
+<script>
+  import PhotoSwipeLightbox from "photoswipe/lightbox";
+  import "photoswipe/style.css";
+
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: "#project-content",
+    children: "a[data-pswp-width][data-pswp-height]",
+    pswpModule: () => import("photoswipe"),
+
+    // Enable zoom
+    initialZoomLevel: "fit",
+    secondaryZoomLevel: 2,
+    maxZoomLevel: 4,
+
+    // Enable zoom animations
+    showHideAnimationType: "zoom",
+  });
+
+  lightbox.init();
+</script>
+
