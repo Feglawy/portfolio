@@ -14,6 +14,15 @@ export default {
       return onRequestPost({ request, env });
     }
 
+    // Keep unknown API paths out of the asset fetch path. Scanners commonly
+    // probe paths such as /api/.git/config, which should never reach assets.
+    if (url.pathname.startsWith("/api/")) {
+      return new Response(JSON.stringify({ error: "Not found." }), {
+        status: 404,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
     return env.ASSETS.fetch(request); // everything else is your static site
   },
 };
