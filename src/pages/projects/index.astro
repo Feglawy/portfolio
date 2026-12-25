@@ -5,7 +5,12 @@ import ProjectCard from '../../components/ProjectCard.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title="Projects" description="Case studies of the projects I have built." current="projects">
+<Base
+  title="Projects"
+  description="Case studies of the projects I have built."
+  pageType="CollectionPage"
+  current="projects"
+>
   <section class="section">
     <div class="wrap">
       <p class="label">Projects</p>

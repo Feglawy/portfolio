@@ -12,14 +12,17 @@ const featured = (await getCollection('projects'))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3);
 ---
-<Base current="home">
+<Base
+  title="Backend Software Engineer"
+  description={me.intro}
+  current="home"
+>
   <section id="home" class="hero wrap">
     <div class="hero-copy">
-      <h1>Hello! I'm  {me.name}
+      <h1>Hello! I'm  <span>{me.name}</span>
         <!-- <TypingEffect client:load text={me.name}/> -->
       </h1>
       <h2><span>Backend software engineer</span></h2>
-      <!-- <p class="eyebrow"><span class="status-dot"></span> SOFTWARE ENGINEER · EGYPT</p> -->
       <p class="hero-lead">{me.intro}</p>
       <div class="actions">
         <button class="btn" type="button" data-open-contact>Get in touch <span aria-hidden="true">↗</span></button>
@@ -36,6 +39,31 @@ const featured = (await getCollection('projects'))
       <div class="portrait-frame hero-graphic" role="img" aria-label="Abstract illustration representing backend engineering"><div class="graphic-grid"></div><div class="graphic-core"><span>API</span><strong>{ }</strong><small>BUILD · SHIP · SCALE</small></div><span class="graphic-chip chip-one">01 / DATA</span><span class="graphic-chip chip-two">02 / SERVICES</span><span class="graphic-chip chip-three">03 / CLOUD</span></div>
       <div class="floating-note"><span class="note-mark">{ }</span><span><strong>Backend first</strong><small>Cloud · APIs · DevOps</small></span></div>
       <!-- <span class="hero-index">01 / 04</span> -->
+    </div>
+  </section>
+
+  <section id="projects" class="projects-section wrap section-anchor">
+    <div class="section-heading">
+      <div><p class="eyebrow eyebrow-orange">SELECTED WORK</p><h2>Projects I've <span>built.</span></h2></div>
+      <a class="light-link" href="/projects/">Explore all projects <span>↗</span></a>
+    </div>
+    <div class="project-grid">
+      {featured.map((p) => <ProjectCard slug={p.id} {...p.data} />)}
+    </div>
+  </section>
+
+  <section id="highlights" class="highlights-section wrap section-anchor">
+    <div class="section-heading">
+      <div><p class="eyebrow eyebrow-orange">EXPERIENCE IN PRACTICE</p><h2>Engineering <span>highlights.</span></h2></div>
+      <p class="section-aside">A few examples of the problems I've worked on and the outcomes I've measured.</p>
+    </div>
+    <div class="timeline">
+      {highlights.map((item, index) => (
+        <article class="timeline-item">
+          <div class="timeline-count">{index + 1}</div>
+          <div class="timeline-content"><p class="timeline-period">{item.period}</p><h3>{item.title}</h3><p>{item.text}</p></div>
+        </article>
+      ))}
     </div>
   </section>
 
@@ -65,31 +93,6 @@ const featured = (await getCollection('projects'))
           <h3>{service.title}</h3>
           <p>{service.text}</p>
           <ul class="tags">{service.tags.map((tag) => <li>{tag}</li>)}</ul>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section id="projects" class="projects-section wrap section-anchor">
-    <div class="section-heading">
-      <div><p class="eyebrow eyebrow-orange">SELECTED WORK</p><h2>Projects I've <span>built.</span></h2></div>
-      <a class="light-link" href="/projects">Explore all projects <span>↗</span></a>
-    </div>
-    <div class="project-grid">
-      {featured.map((p) => <ProjectCard slug={p.id} {...p.data} />)}
-    </div>
-  </section>
-
-  <section id="highlights" class="highlights-section wrap section-anchor">
-    <div class="section-heading">
-      <div><p class="eyebrow eyebrow-orange">EXPERIENCE IN PRACTICE</p><h2>Engineering <span>highlights.</span></h2></div>
-      <p class="section-aside">A few examples of the problems I've worked on and the outcomes I've measured.</p>
-    </div>
-    <div class="timeline">
-      {highlights.map((item, index) => (
-        <article class="timeline-item">
-          <div class="timeline-count">{index + 1}</div>
-          <div class="timeline-content"><p class="timeline-period">{item.period}</p><h3>{item.title}</h3><p>{item.text}</p></div>
         </article>
       ))}
     </div>

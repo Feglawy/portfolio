@@ -9,6 +9,8 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    role: z.string().optional(),
+    outcome: z.string().optional(),
     tags: z.array(z.string()).default([]),
     repo: z.string().url().optional(),
     thumbnail: z.string().optional(),

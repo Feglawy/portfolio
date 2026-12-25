@@ -1,11 +1,14 @@
 ---
 title: Local Homelab
 summary: Built a self-hosted homelab across a Raspberry Pi Zero 2 W and a Linux PC, using Docker Compose, Nginx reverse proxy, and Tailscale for remote access.
+role: Independent project
+outcome: Deployed and maintained self-hosted services across two devices, with private remote access and resource-aware service placement.
 tags: [Linux, Docker, Docker Compose, Networking, Raspberry Pi, Nginx, Tailscale, Self-hosting]
-thumbnail: /projects/homelab/homelab.jpg
-order: 6
+thumbnail: /projects/homelab/homelab.webp
+order: 2
 ---
 import ProjectImage from "../../components/ProjectImage.astro";
+import ProjectGallery from "../../components/ProjectGallery.astro";
 
 
 ## Overview
@@ -16,34 +19,46 @@ The project started with an old mobile phone repurposed as a home server running
 
 ## Infrastructure
 
-The homelab evolved across multiple devices:
+The homelab runs across multiple devices:
 
 <ProjectImage
   src="/projects/homelab/homelab-diagram.webp"
   name="Homelab diagram"
-/>
+  layout="side"
+>
+The setup grew from a repurposed phone to a Raspberry Pi Zero 2 W and a Linux PC. The diagram shows how the devices and hosted services fit together.
+</ProjectImage>
 
-- **Initial setup:** Repurposed an old mobile phone to host services.
-- **Raspberry Pi migration:** Migrated the setup to a Raspberry Pi Zero 2 W.
-- **Additional compute:** Used my personal Linux PC to host services that exceeded the Pi's available memory and processing capacity.
+- **Initial setup:** I repurposed an old mobile phone to host services.
+- **Raspberry Pi migration:** I migrated the setup to a Raspberry Pi Zero 2 W.
+- **Additional compute:** My personal Linux PC hosts services that exceed the Pi's available memory and processing capacity.
 
 ## Services and technologies
 
-- **Docker Compose:** Used to define and manage containerized services.
-- **Nginx:** Configured as a reverse proxy to route requests to hosted services.
-- **Vaultwarden:** Self-hosted password management, made accessible remotely.
-- **Tailscale:** Configured on the Raspberry Pi to provide secure remote access to Vaultwarden without directly exposing it to the public internet.
-- **Calibre:** Hosted an ebook library management service.
-- **Jellyfin:** Hosted a personal media server.
-- **SSH:** Used for remote server administration and service management.
+- **Docker Compose:** Defines and manages containerized services.
+- **Nginx:** Routes requests to hosted services as a reverse proxy.
+- **Vaultwarden:** Provides self-hosted password management with remote access.
+- **Tailscale:** Provides secure remote access to Vaultwarden from the Raspberry Pi without directly exposing it to the public internet.
+- **Calibre:** Hosts an ebook library management service.
+- **Jellyfin:** Hosts a personal media server.
+- **SSH:** Supports remote server administration and service management.
+
+<ProjectGallery
+  images={[
+    { src: "/projects/homelab/calibre-web.webp", name: "Calibre-Web self-hosted library", alt: "Calibre-Web library displaying the self-hosted book collection" },
+    { src: "/projects/homelab/pihole.webp", name: "Pihole logo", alt: "Pihole logo" },
+    { src: "/projects/homelab/Vaultwarden.webp", name: "Vaultwarden password manager logo", alt: "Vaultwarden logo" },
+    { src: "/projects/homelab/tailscale.webp", name: "Tailscale private networking logo", alt: "Tailscale logo" },
+  ]}
+/>
 
 ## Architecture and decisions
 
 I distributed services across the Raspberry Pi and my personal PC based on available hardware resources.
 
-The Raspberry Pi Zero 2 W became the primary lightweight server, while the PC handled services with higher resource requirements.
+The Raspberry Pi Zero 2 W serves as the primary lightweight server, while the PC handles services with higher resource requirements.
 
-Docker Compose simplified service deployment and management, while Nginx acted as a reverse proxy for routing requests to the appropriate services.
+Docker Compose simplifies service deployment and management, while Nginx acts as a reverse proxy that routes requests to the appropriate services.
 
 For remote connectivity, I configured Tailscale on the Raspberry Pi. I intentionally limited remote access to the services I needed remotely, particularly Vaultwarden, while keeping media services available only within my local environment.
 

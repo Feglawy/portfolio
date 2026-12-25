@@ -1,8 +1,10 @@
 ---
 title: FitBite
 summary: A food and nutrition platform built by a six-person team, featuring a containerized backend, asynchronous AI integration, automated CI/CD, and performance testing.
+role: Team Lead, Backend Engineer, and DevOps Engineer
+outcome: Designed the backend architecture and delivered core APIs, messaging, CI/CD, and performance testing for the platform.
 tags: [Bun, Express.js, TypeScript, PostgreSQL, Prisma, Redis, RabbitMQ, Object Storage, Firebase Cloud Messaging, Docker, GitHub Actions, k6]
-thumbnail: /projects/fitbite/fitbite.jpeg
+thumbnail: /projects/fitbite/fitbite.webp
 repo: https://github.com/FCAI-Grad-Project
 order: 1
 ---
@@ -11,9 +13,9 @@ import ProjectImage from "../../components/ProjectImage.astro";
 
 ## Overview
 
-FitBite was our six-person graduation project: a food and nutrition platform that brings together a mobile application, an admin dashboard, and AI-powered food recognition.
+FitBite is our six-person graduation project: a food and nutrition platform that brings together a mobile application, an admin dashboard, and AI-powered food recognition.
 
-The idea was to make it easier for users to interact with food and nutrition data while giving administrators the tools to manage the platform. Behind the scenes, we built a backend that handles authentication, user management, food data, notifications, and communication with the AI recognition service.
+The platform makes it easier for users to interact with food and nutrition data while giving administrators tools to manage it. Its backend handles authentication, user management, food data, notifications, and communication with the AI recognition service.
 
 I was responsible for leading the team technically, designing the backend architecture, and handling most of the backend and DevOps work.
 
@@ -21,7 +23,7 @@ I was responsible for leading the team technically, designing the backend archit
 
 One of the biggest challenges was bringing several components together into one system without making the backend unnecessarily complicated.
 
-We had multiple clients, backend services, external integrations, and an AI component that could take longer to process requests. We needed an architecture that could handle all of these interactions while keeping the API responsive and the codebase maintainable.
+The system brings together multiple clients, backend services, external integrations, and an AI component that can take longer to process requests. We needed an architecture that could handle these interactions while keeping the API responsive and the codebase maintainable.
 
 In particular, I wanted to avoid making users wait for AI processing or other time-consuming operations whenever they made a request. This influenced several of our architectural decisions, especially our use of asynchronous messaging.
 
@@ -55,21 +57,22 @@ Rather than putting everything into one synchronous request flow, we used messag
 
 ## Architecture & Design
 
-Before and during implementation, I worked on several diagrams to help us understand the system, agree on the data model, and keep the team aligned as the project grew.
+I created several diagrams before and during implementation to help us understand the system, agree on the data model, and keep the team aligned as the project grew.
 
 ### System Context Diagram
 
 <ProjectImage
-  src="/projects/fitbite/context-diagram.png"
+  src="/projects/fitbite/context-diagram.webp"
   name="FitBite System Context Diagram"
-/>
-
+  layout="side"
+>
 A high-level look at FitBite and how users, administrators, external services, and the AI component interact with the platform.
+</ProjectImage>
 
 ### System Architecture Diagram
 
 <ProjectImage
-  src="/projects/fitbite/Architecture_diagram.png"
+  src="/projects/fitbite/Architecture_diagram.webp"
   name="FitBite System Architecture"
 />
 
@@ -78,7 +81,7 @@ This diagram shows how the different pieces work together, from the mobile app a
 ### Domain Class Diagram
 
 <ProjectImage
-  src="/projects/fitbite/domain-class-diagram.png"
+  src="/projects/fitbite/domain-class-diagram.webp"
   name="FitBite Domain Class Diagram"
 />
 
@@ -87,7 +90,7 @@ The domain model we used to define the main entities, their responsibilities, an
 ### Entity-Relationship Diagram (ERD)
 
 <ProjectImage
-  src="/projects/fitbite/ERD.png"
+  src="/projects/fitbite/ERD.webp"
   name="FitBite Entity-Relationship Diagram"
 />
 
@@ -96,7 +99,7 @@ The database structure behind the platform, including tables, relationships, key
 ### Use Case Diagram
 
 <ProjectImage
-  src="/projects/fitbite/use case diagram.png"
+  src="/projects/fitbite/use case diagram.webp"
   name="FitBite Use Case Diagram"
 />
 
@@ -105,7 +108,7 @@ An overview of what users, administrators, and system components can do within F
 ### Project Gantt Chart
 
 <ProjectImage
-  src="/projects/fitbite/Gnatt-diagram.png"
+  src="/projects/fitbite/Gnatt-diagram.webp"
   name="FitBite Project Gantt Chart"
 />
 
@@ -133,7 +136,7 @@ This made the integration cleaner and reduced the coupling between the backend a
 
 ## Results
 
-By the end of the project, we had a working platform with its backend infrastructure, integrations, and automated workflows in place.
+The completed project includes a working platform with backend infrastructure, integrations, and automated workflows.
 
 Some of the results I'm particularly proud of:
 

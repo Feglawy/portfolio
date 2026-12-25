@@ -6,9 +6,11 @@ import { imageSize } from "image-size";
 interface Props {
   src: string;
   name: string;
+  alt?: string;
+  layout?: "full" | "side";
 }
 
-const { src, name } = Astro.props;
+const { src, name, alt = name, layout = "full" } = Astro.props;
 
 const imagePath = path.join(
   process.cwd(),
@@ -20,18 +22,21 @@ const imageBuffer = await readFile(imagePath);
 const { width, height } = imageSize(imageBuffer);
 ---
 
-<figure class="project-image">
-  <a
-    href={src}
-    data-pswp-width={width}
-    data-pswp-height={height}
-    target="_blank"
-    rel="noreferrer"
-    aria-label={`Zoom in: ${name}`}
-  >
-    <img src={src} alt={name} loading="lazy" />
-    <span class="zoom-hint">Click to zoom</span>
-  </a>
+<figure class:list={["project-image", `project-image--${layout}`]}>
+  <div class="project-image-content">
+    <a
+      href={src}
+      data-pswp-width={width}
+      data-pswp-height={height}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Zoom in: ${name}`}
+    >
+      <img src={src} alt={alt} loading="lazy" />
+      <span class="zoom-hint">Click to zoom</span>
+    </a>
+    {layout === "side" && <div class="project-image-copy"><slot /></div>}
+  </div>
   <figcaption>{name}</figcaption>
 </figure>
 
@@ -39,6 +44,25 @@ const { width, height } = imageSize(imageBuffer);
 <style>
   .project-image {
     margin: 2rem 0;
+  }
+
+  .project-image-content {
+    display: block;
+  }
+
+  .project-image--side .project-image-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  .project-image-copy :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .project-image--side figcaption {
+    text-align: left;
   }
 
   .project-image a {
@@ -83,5 +107,12 @@ const { width, height } = imageSize(imageBuffer);
     color: var(--muted, #888);
     font-size: 0.85rem;
     text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .project-image--side .project-image-content {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
   }
 </style>

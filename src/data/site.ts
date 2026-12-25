@@ -37,7 +37,7 @@ export const highlights = [
   {
     period: "Graduation project · FitBite",
     title: "Backend & DevOps team lead",
-    text: "Led backend and DevOps work across a five-person team. Owned database design, authentication, testing, deployment setup, and RabbitMQ integration with the AI service.",
+    text: "Led backend and DevOps work across a six-person team. Owned database design, authentication, testing, deployment setup, and RabbitMQ integration with the AI service.",
   },
   {
     period: "Performance testing · FitBite",

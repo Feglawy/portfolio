@@ -3,24 +3,65 @@ import '../styles/global.css';
 import { me } from '../data/site';
 import ContactForm from '../components/ContactForm';
 
-interface Props { title?: string; description?: string; current?: string; image?: string; noindex?: boolean }
-const { title, description = me.intro, current = '', image = '/og.png', noindex = false } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+  current?: string;
+  image?: string;
+  noindex?: boolean;
+  pageType?: 'WebPage' | 'CollectionPage' | 'CreativeWork';
+  keywords?: string[];
+}
+const {
+  title,
+  description = me.intro,
+  current = '',
+  image = '/og.png',
+  noindex = false,
+  pageType = 'WebPage',
+  keywords = [],
+} = Astro.props;
 const pageTitle = title ? `${title} | ${me.name}` : me.name;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const canonicalPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(canonicalPath, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 const personLd = {
-  '@context': 'https://schema.org',
+  '@id': `${new URL('/', Astro.site).href}#person`,
   '@type': 'Person',
   name: me.name,
-  jobTitle: 'Software Engineer',
+  jobTitle: 'Backend Software Engineer',
   url: new URL('/', Astro.site).href,
   sameAs: [me.github, me.linkedin],
 };
+const websiteLd = {
+  '@id': `${new URL('/', Astro.site).href}#website`,
+  '@type': 'WebSite',
+  name: me.name,
+  url: new URL('/', Astro.site).href,
+  publisher: { '@id': personLd['@id'] },
+};
+const pageLd = {
+  '@id': `${canonical}#webpage`,
+  '@type': pageType,
+  name: pageTitle,
+  description,
+  url: canonical,
+  isPartOf: { '@id': websiteLd['@id'] },
+  ...(pageType === 'CreativeWork' && {
+    image: ogImage,
+    author: { '@id': personLd['@id'] },
+    ...(keywords.length > 0 && { keywords }),
+  }),
+};
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [personLd, websiteLd, pageLd],
+};
 const nav = [
+  ['Projects', '/projects/', 'projects'],
+  ['Highlights', '/#highlights', 'highlights'],
   ['About', '/#about', 'about'],
   ['Services', '/#services', 'services'],
-  ['Projects', '/projects', 'projects'],
-  ['Highlights', '/#highlights', 'highlights'],
 ];
 ---
 <!doctype html>
@@ -35,17 +76,25 @@ const nav = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <>
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+      <link rel="canonical" href={canonical} />
+    </>}
     <meta name="google-site-verification" content="RSGaipXFriavuhWsKKCcjpoAOTvliUPNkmn9fWonEyg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={pageType === 'CreativeWork' ? 'article' : 'website'} />
     <meta property="og:site_name" content={me.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`${pageTitle} preview`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={`${pageTitle} preview`} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <script is:inline>
       const savedTheme = localStorage.getItem('portfolio-theme');
       const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';

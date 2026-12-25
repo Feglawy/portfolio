@@ -9,23 +9,25 @@ interface Props {
 
 const { slug, title, summary, tags = [], thumbnail } = Astro.props;
 ---
-<article class="project">
-  {thumbnail ? (
-    <img class="thumb" src={thumbnail} alt={`${title} preview`} loading="lazy" />
-  ) : (
-    <div class="thumb no-image" aria-hidden="true"></div>
-  )}
-  <div class="pbody">
-    <h3>{title}</h3>
-    <p>{summary}</p>
-    {tags.length > 0 && (
-      <ul class="tags">
-        {tags.slice(0, 6).map((t) => <li>{t}</li>)}
-        {tags.length > 6 && (
-          <li class="more-tags">+{tags.length - 6}</li>
-        )}
-      </ul>
+<a class="project-link" href={`/projects/${slug}/`} aria-label={`Read the ${title} case study`}>
+  <article class="project">
+    {thumbnail ? (
+      <img class="thumb" src={thumbnail} alt={`${title} project preview`} loading="lazy" />
+    ) : (
+      <div class="thumb no-image" aria-hidden="true"></div>
     )}
-    <a class="more" href={`/projects/${slug}`}>Read case study</a>
-  </div>
-</article>
+    <div class="pbody">
+      <h3>{title}</h3>
+      <p>{summary}</p>
+      {tags.length > 0 && (
+        <ul class="tags">
+          {tags.slice(0, 6).map((t) => <li>{t}</li>)}
+          {tags.length > 6 && (
+            <li class="more-tags">+{tags.length - 6}</li>
+          )}
+        </ul>
+      )}
+      <span class="more">Read case study</span>
+    </div>
+  </article>
+</a>

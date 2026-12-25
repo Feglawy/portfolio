@@ -1,0 +1,107 @@
+---
+import path from "node:path";
+import { readFile } from "node:fs/promises";
+import { imageSize } from "image-size";
+
+interface GalleryImage {
+  src: string;
+  name: string;
+  alt?: string;
+}
+
+interface Props {
+  images: GalleryImage[];
+}
+
+const { images } = Astro.props;
+const sizedImages = await Promise.all(images.map(async (image) => {
+  const imagePath = path.join(process.cwd(), "public", image.src.replace(/^\/+/, ""));
+  const imageBuffer = await readFile(imagePath);
+  const { width, height } = imageSize(imageBuffer);
+  return { ...image, width, height };
+}));
+---
+
+<div class="project-gallery">
+  {sizedImages.map(({ src, name, alt = name, width, height }) => (
+    <figure>
+      <a
+        href={src}
+        data-pswp-width={width}
+        data-pswp-height={height}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Zoom in: ${name}`}
+      >
+        <img src={src} alt={alt} loading="lazy" />
+        <span class="zoom-hint">Click to zoom</span>
+      </a>
+      <figcaption>{name}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+  }
+
+  .project-gallery figure {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .project-gallery a {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    cursor: zoom-in;
+  }
+
+  .project-gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    transition: transform 250ms ease;
+  }
+
+  .project-gallery a:hover img {
+    transform: scale(1.015);
+  }
+
+  .project-gallery figcaption {
+    margin-top: .65rem;
+    color: var(--muted, #888);
+    font-size: .85rem;
+  }
+
+  .zoom-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 65%);
+    color: white;
+    font-size: .8rem;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .project-gallery a:hover .zoom-hint,
+  .project-gallery a:focus-visible .zoom-hint {
+    opacity: 1;
+  }
+
+  @media (max-width: 640px) {
+    .project-gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
