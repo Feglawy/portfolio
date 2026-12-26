@@ -32,7 +32,9 @@ const { width, height } = imageSize(imageBuffer);
       rel="noreferrer"
       aria-label={`Zoom in: ${name}`}
     >
-      <img src={src} alt={alt} loading="lazy" />
+      <span class="image-frame" data-image-frame>
+        <img src={src} alt={alt} loading="lazy" />
+      </span>
       <span class="zoom-hint">Click to zoom</span>
     </a>
     {layout === "side" && <div class="project-image-copy"><slot /></div>}
@@ -77,7 +79,7 @@ const { width, height } = imageSize(imageBuffer);
     display: block;
     width: 100%;
     height: auto;
-    transition: transform 250ms ease;
+    transition: opacity 350ms ease, transform 250ms ease;
   }
 
   .project-image a:hover img {

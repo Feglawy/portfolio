@@ -146,6 +146,21 @@ const nav = [
       </div>
     </footer>
     <script is:inline>
+      document.querySelectorAll('[data-image-frame]').forEach((frame) => {
+        const image = frame.querySelector('img');
+        if (!image) return;
+
+        const markLoaded = () => frame.classList.add('is-loaded');
+        const markFailed = () => frame.classList.add('is-error');
+
+        if (image.complete) {
+          image.naturalWidth > 0 ? markLoaded() : markFailed();
+        } else {
+          image.addEventListener('load', markLoaded, { once: true });
+          image.addEventListener('error', markFailed, { once: true });
+        }
+      });
+
       const root = document.documentElement;
       const themeButton = document.querySelector('.theme-toggle');
       const syncThemeButton = () => {

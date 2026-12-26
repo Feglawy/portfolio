@@ -12,7 +12,9 @@ const { slug, title, summary, tags = [], thumbnail } = Astro.props;
 <a class="project-link" href={`/projects/${slug}/`} aria-label={`Read the ${title} case study`}>
   <article class="project">
     {thumbnail ? (
-      <img class="thumb" src={thumbnail} alt={`${title} project preview`} loading="lazy" />
+      <span class="image-frame thumb-frame" data-image-frame>
+        <img class="thumb" src={thumbnail} alt={`${title} project preview`} loading="lazy" />
+      </span>
     ) : (
       <div class="thumb no-image" aria-hidden="true"></div>
     )}

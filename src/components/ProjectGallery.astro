@@ -33,7 +33,9 @@ const sizedImages = await Promise.all(images.map(async (image) => {
         rel="noreferrer"
         aria-label={`Zoom in: ${name}`}
       >
-        <img src={src} alt={alt} loading="lazy" />
+        <span class="image-frame" data-image-frame>
+          <img src={src} alt={alt} loading="lazy" />
+        </span>
         <span class="zoom-hint">Click to zoom</span>
       </a>
       <figcaption>{name}</figcaption>
@@ -66,9 +68,13 @@ const sizedImages = await Promise.all(images.map(async (image) => {
   .project-gallery img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: 100%;
     object-fit: contain;
-    transition: transform 250ms ease;
+    transition: opacity 350ms ease, transform 250ms ease;
+  }
+
+  .project-gallery .image-frame {
+    aspect-ratio: 4 / 3;
   }
 
   .project-gallery a:hover img {
